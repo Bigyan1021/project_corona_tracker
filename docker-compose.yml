@@ -1,0 +1,9 @@
+version: "3.8"
+services:
+  frontend:
+    build: 
+      context: . 
+    container_name: frontend_app
+    ports:
+      - "3001:3000"
+
