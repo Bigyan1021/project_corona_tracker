@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corona-trackerapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: corona-tracker-webapp
+  template:
+    metadata:
+      labels:
+        app: corona-tracker-webapp
+    spec:
+      containers: 
+        - name: corona-tracker-webapp
+          image: bigyankc1021/project_corona_tracker-frontend:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "5m"
+              memory: "10Mi"
+            limits:
+              cpu: "30m"
+              memory: "30Mi"
